@@ -221,6 +221,12 @@
 		.reveal .gotcha p { font-size: 16px; line-height: 1.45; margin: 0 0 8px; color: var(--ink); }
 		.reveal .gotcha p.fix { margin: 0; padding-top: 8px; border-top: 1px dashed #cbd5e1; }
 		.reveal .gotcha code.inline { font-size: 0.9em; }
+		.gotchas.open-questions { grid-template-columns: repeat(2, 1fr); }
+		.open-questions .gotcha { border-top-color: var(--view); }
+		.reveal .open-questions .gotcha h3 { font-size: 27px; line-height: 1.3; margin-bottom: 12px; }
+		.reveal .open-questions .gotcha p { font-size: 22px; }
+		.gotchas.open-questions { gap: 24px; margin-top: 32px; }
+		.open-questions .gotcha { padding: 20px 24px; }
 		.reveal #questions .repo { font-size: 26px; margin: 36px 0 28px; color: var(--ink); }
 		.reveal #questions table.contact { margin: 0; border-collapse: collapse; font-size: 26px; }
 		.reveal #questions table.contact th, .reveal #questions table.contact td { text-align: left; padding: 12px 28px 12px 0; border-bottom: 1px solid #cbd5e1; color: var(--ink); }
@@ -890,46 +896,33 @@
 					</aside>
 				</section>
 
-				<!-- 9. Gotchas -->
-				<section class="diagram" id="gotchas" data-visibility="hidden">
-					<h2>Gotchas we hit with images and Apps</h2>
-					<div class="gotchas">
+				<!-- 9. Open questions -->
+				<section class="diagram" id="open-questions">
+					<h2>Open questions: what would you do?</h2>
+					<div class="gotchas open-questions">
 						<div class="gotcha">
-							<h3>The image showed up twice</h3>
-							<p>PNG as image <code class="inline">content</code> <em>and</em> an App View: some hosts render both.</p>
-							<p class="fix">Fix: Apps clients get a small thumbnail in <code class="inline">content</code>; the full PNG goes in <code class="inline">_meta</code>.</p>
+							<h3>When a tool has an App View, should it also return the image as content?</h3>
+							<p class="fix">We did: yes, but as a 256px thumbnail for the model. The full PNG goes in <code class="inline">_meta</code> for the App View.</p>
 						</div>
 						<div class="gotcha">
-							<h3><code class="inline">structuredContent</code> isn't private</h3>
-							<p>VS Code forwards it to the model. The agent decoded our base64 PNG from a spill file.</p>
-							<p class="fix">Fix: bytes in <code class="inline">_meta</code>, small metadata in <code class="inline">structuredContent</code>.</p>
+							<h3>Where should large bytes go?</h3>
+							<p>VS Code sends <code class="inline">structuredContent</code> to the model.</p>
+							<p class="fix">We did: <code class="inline">_meta</code>. Resource links or blob URLs could work too.</p>
 						</div>
 						<div class="gotcha">
-							<h3>The server can't tell who called</h3>
-							<p>An App View <code class="inline">tools/call</code> looks just like a model call. Only client capabilities differ.</p>
-							<p class="fix">Fix: return one shape that works for both: a thumbnail for the model, the full PNG for the App View.</p>
+							<h3>Should tools that only make sense in an App View be hidden from clients without Apps?</h3>
+							<p class="fix">We did: <code class="inline">display_image_files</code> is listed for every client. Without Apps, it returns only text.</p>
 						</div>
 						<div class="gotcha">
-							<h3>Hosts under-declare capabilities</h3>
-							<p>VS Code handled <code class="inline">ui/message</code> but didn't declare <code class="inline">message</code>, so we hid “Ask in chat…”. Fixed in VS Code Insiders.</p>
-							<p class="fix">Fix: check <code class="inline">getHostCapabilities()</code>, and file host bugs.</p>
-						</div>
-						<div class="gotcha">
-							<h3>Hosts render tool output differently</h3>
-							<p>VS Code tucks image content into the collapsed tool output; others show it inline.</p>
-							<p class="fix">Fix: a small viewer App View for <code class="inline">generate_image</code>.</p>
-						</div>
-						<div class="gotcha">
-							<h3>Images are big</h3>
-							<p>A full-size PNG is megabytes of base64 in every result.</p>
-							<p class="fix">Fix: downscale to 1024px before returning; report <code class="inline">output_size</code> and <code class="inline">inline_size</code>.</p>
+							<h3>If a host doesn't declare a feature it supports, is host sniffing OK?</h3>
+							<p class="fix">We did: no. We trust declared capabilities, so “Ask in chat…” stayed hidden in VS Code until it declared <code class="inline">message</code>.</p>
 						</div>
 					</div>
 					<aside class="notes">
-						Double render: before the fix, generate_image returned the full-size ImageContent plus an App View via _meta.ui.resourceUri, so hosts that render image content showed it twice. Now content has only a 256px thumbnail, which VS Code tucks into the collapsed tool output.
-						structuredContent: VS Code forwards it to the model; the base64 was spilled to a temp file and the agent decoded it with Python (tool-assisted, not native vision).
-						Who called: there's no request-level marker for App-initiated tools/call; the host proxies it as an ordinary call.
-						Capabilities: VS Code's ui/initialize response listed updateModelContext and serverTools but not message (VS Code Insiders now declares it), even though _handleUiMessage exists (added in microsoft/vscode#285864).
+						Images as content: before the fix, generate_image returned the full-size ImageContent plus an App View, so hosts that render image content showed it twice. Without any image content, the model can't see what it generated. The thumbnail is a compromise.
+						Large bytes: VS Code forwards structuredContent to the model; the base64 was spilled to a temp file and the agent decoded it with Python. Spec says _meta isn't for the model.
+						App-only tools: hiding them per client is an open question for FastMCP too.
+						Host sniffing: like browser user-agent sniffing. VS Code's ui/initialize response listed updateModelContext and serverTools but not message, even though it handled ui/message (microsoft/vscode#285864). VS Code Insiders now declares it.
 					</aside>
 				</section>
 
