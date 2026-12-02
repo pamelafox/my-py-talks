@@ -221,12 +221,14 @@
 		.reveal .gotcha p { font-size: 16px; line-height: 1.45; margin: 0 0 8px; color: var(--ink); }
 		.reveal .gotcha p.fix { margin: 0; padding-top: 8px; border-top: 1px dashed #cbd5e1; }
 		.reveal .gotcha code.inline { font-size: 0.9em; }
-		.gotchas.open-questions { grid-template-columns: repeat(2, 1fr); }
-		.open-questions .gotcha { border-top-color: var(--view); }
-		.reveal .open-questions .gotcha h3 { font-size: 27px; line-height: 1.3; margin-bottom: 12px; }
-		.reveal .open-questions .gotcha p { font-size: 22px; }
-		.gotchas.open-questions { gap: 24px; margin-top: 32px; }
-		.open-questions .gotcha { padding: 20px 24px; }
+		.gotchas.open-questions { grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 24px; }
+		.open-questions .gotcha { border-top-color: var(--view); padding: 0; display: flex; flex-direction: column; overflow: hidden; }
+		.open-questions .q { padding: 18px 24px 16px; flex: 1 1 auto; }
+		.reveal .open-questions .q h3 { font-size: 25px; line-height: 1.3; margin: 0; }
+		.reveal .open-questions .q p.context { font-size: 19px; color: #475569; font-style: italic; margin: 10px 0 0; }
+		.open-questions .approach { background: color-mix(in srgb, var(--view) 7%, white); border-top: 1px solid color-mix(in srgb, var(--view) 25%, white); padding: 12px 24px 16px; flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+		.open-questions .approach .label { display: inline-block; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; background: var(--view); border-radius: 999px; padding: 3px 12px; line-height: 1.4; }
+		.reveal .open-questions .approach p { font-size: 21px; line-height: 1.4; margin: 0; }
 		.reveal #questions .repo { font-size: 26px; margin: 36px 0 28px; color: var(--ink); }
 		.reveal #questions table.contact { margin: 0; border-collapse: collapse; font-size: 26px; }
 		.reveal #questions table.contact th, .reveal #questions table.contact td { text-align: left; padding: 12px 28px 12px 0; border-bottom: 1px solid #cbd5e1; color: var(--ink); }
@@ -901,21 +903,41 @@
 					<h2>Open questions: what would you do?</h2>
 					<div class="gotchas open-questions">
 						<div class="gotcha">
-							<h3>When a tool has an App View, should it also return the image as content?</h3>
-							<p class="fix">We did: yes, but as a 256px thumbnail for the model. The full PNG goes in <code class="inline">_meta</code> for the App View.</p>
+							<div class="q">
+								<h3>When a tool has an App View, should it also return the image as content?</h3>
+							</div>
+							<div class="approach">
+								<span class="label">Our approach</span>
+								<p>Yes, but as a 256px thumbnail for the model. The full PNG goes in <code class="inline">_meta</code> for the App View.</p>
+							</div>
 						</div>
 						<div class="gotcha">
-							<h3>Where should large bytes go?</h3>
-							<p>VS Code sends <code class="inline">structuredContent</code> to the model.</p>
-							<p class="fix">We did: <code class="inline">_meta</code>. Resource links or blob URLs could work too.</p>
+							<div class="q">
+								<h3>Where should large bytes go?</h3>
+								<p class="context">(Considering that some hosts send <code class="inline">structuredContent</code> to the model)</p>
+							</div>
+							<div class="approach">
+								<span class="label">Our approach</span>
+								<p><code class="inline">_meta</code>. Resource links or blob URLs could work too.</p>
+							</div>
 						</div>
 						<div class="gotcha">
-							<h3>Should tools that only make sense in an App View be hidden from clients without Apps?</h3>
-							<p class="fix">We did: <code class="inline">display_image_files</code> is listed for every client. Without Apps, it returns only text.</p>
+							<div class="q">
+								<h3>Should tools that only make sense in an App View be hidden from clients without Apps?</h3>
+							</div>
+							<div class="approach">
+								<span class="label">Our approach</span>
+								<p><code class="inline">display_image_files</code> is listed for every client. Without Apps, it returns only text.</p>
+							</div>
 						</div>
 						<div class="gotcha">
-							<h3>If a host doesn't declare a feature it supports, is host sniffing OK?</h3>
-							<p class="fix">We did: no. We trust declared capabilities, so “Ask in chat…” stayed hidden in VS Code until it declared <code class="inline">message</code>.</p>
+							<div class="q">
+								<h3>If a host doesn't declare a feature it supports, is host sniffing OK?</h3>
+							</div>
+							<div class="approach">
+								<span class="label">Our approach</span>
+								<p>No. We trust declared capabilities, so “Ask in chat…” stayed hidden in VS Code until it declared <code class="inline">message</code>.</p>
+							</div>
 						</div>
 					</div>
 					<aside class="notes">
