@@ -231,9 +231,13 @@
 		.open-questions .approach { background: color-mix(in srgb, var(--oq) 6%, white); border-top: 1px solid color-mix(in srgb, var(--oq) 20%, white); padding: 12px 24px 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 		.open-questions .approach .label { display: inline-block; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--oq); background: color-mix(in srgb, var(--oq) 14%, white); border-radius: 999px; padding: 3px 12px; line-height: 1.4; }
 		.reveal .open-questions .approach p { font-size: 21px; line-height: 1.4; margin: 0; }
-		.reveal #questions .repo { font-size: 26px; margin: 36px 0 28px; color: var(--ink); }
-		.reveal #questions table.contact { margin: 0; border-collapse: collapse; font-size: 26px; }
-		.reveal #questions table.contact th, .reveal #questions table.contact td { text-align: left; padding: 12px 28px 12px 0; border-bottom: 1px solid #cbd5e1; color: var(--ink); }
+		.reveal .slides section#questions { background: url('title-squiggles.svg?v=2') center / 1280px 720px no-repeat; padding: 70px 90px 0; }
+		.reveal #questions h2 { font-size: 84px; line-height: 1.02; text-shadow: 2px 0 #fff, -2px 0 #fff, 0 2px #fff, 0 -2px #fff, 1.5px 1.5px #fff, -1.5px -1.5px #fff, 1.5px -1.5px #fff, -1.5px 1.5px #fff, 6px 6px 0 #e0457f; }
+		.reveal #questions h2::after { content: ""; display: block; width: 340px; height: 26px; margin-top: 24px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='26' viewBox='0 0 40 26'%3E%3Cpath d='M0 13 q10 -14 20 0 t20 0' fill='none' stroke='%23d63a7a' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left center / 40px 26px; }
+		.reveal #questions .mcp-mark { position: absolute; left: 1065px; top: 135px; width: 230px; height: 230px; margin: 0; transform: translateX(-50%) rotate(-8deg); }
+		.reveal #questions .repo { font-size: 24px; line-height: 1.6; margin: 28px 0 18px; color: var(--ink); }
+		.reveal #questions table.contact { margin: 0; border-collapse: collapse; font-size: 24px; }
+		.reveal #questions table.contact th, .reveal #questions table.contact td { text-align: left; padding: 8px 28px 8px 0; border-bottom: 1px solid #cbd5e1; color: var(--ink); }
 		.reveal #questions a { color: #be185d; }
 		/* Memphis squiggles title */
 		.reveal .slides section#title { padding: 0; overflow: hidden; background: url('title-squiggles.svg?v=2') center / 1280px 720px no-repeat; }
@@ -944,9 +948,10 @@
 
 
 				<!-- 10. Questions -->
-				<section class="diagram" id="questions">
-					<h2>Questions?</h2>
-					<p class="repo">Code: <a href="https://github.com/Azure-Samples/image-search-aisearch">🔗 github.com/Azure-Samples/image-search-aisearch</a></p>
+				<section class="diagram" id="questions" data-background-color="#fbf4ea">
+					<img class="mcp-mark" src="mcp-logo-squiggle.svg" alt="Model Context Protocol logo">
+					<h2>Thank you!</h2>
+					<p class="repo">Slides: <a href="https://pamelafox.github.io/my-py-talks/mcp-images-apps/">🔗 pamelafox.github.io/my-py-talks/mcp-images-apps</a><br>Code: <a href="https://github.com/Azure-Samples/image-search-aisearch">🔗 github.com/Azure-Samples/image-search-aisearch</a></p>
 					<table class="contact">
 						<tr><th scope="row">Twitter</th><td><a href="https://twitter.com/pamelafox">🔗 @pamelafox</a></td></tr>
 						<tr><th scope="row">LinkedIn</th><td><a href="https://www.linkedin.com/in/pamela-s-fox/">🔗 linkedin.com/in/pamela-s-fox</a></td></tr>
