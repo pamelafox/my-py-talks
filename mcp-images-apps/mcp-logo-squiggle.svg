@@ -11,8 +11,8 @@
     </mask>
   </defs>
   <g mask="url(#halo-gap)">
-    <use href="#logo-paths" stroke="#FF5FB0" stroke-width="36"/>
+    <use href="#logo-paths" stroke="#111111" stroke-width="36"/>
     <use href="#logo-paths" stroke="#FFFFFF" stroke-width="28"/>
   </g>
-  <use href="#logo-paths" stroke="#6D28D9" stroke-width="12"/>
+  <use href="#logo-paths" stroke="#111111" stroke-width="12"/>
 </svg>

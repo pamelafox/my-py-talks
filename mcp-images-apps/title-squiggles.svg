@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#fbf4ea"/>
+  <!-- big pink circle behind MCP logo -->
+  <circle cx="1065" cy="250" r="165" fill="#e0457f"/>
+  <circle cx="1065" cy="250" r="165" fill="none" stroke="#111" stroke-width="5" transform="translate(14 14)"/>
+  <!-- spiral earring -->
+  <path d="M1180 560 m0 0 a10 10 0 0 1 20 0 a20 20 0 0 1 -40 0 a30 30 0 0 1 60 0 a40 40 0 0 1 -80 0 a50 50 0 0 1 100 0" fill="none" stroke="#d63a7a" stroke-width="9" stroke-linecap="round"/>
+  <!-- chunky squiggles -->
+  <path d="M820 70 q20 -30 40 0 t40 0 t40 0 t40 0" fill="none" stroke="#d63a7a" stroke-width="12" stroke-linecap="round"/>
+  <path d="M600 650 q18 -26 36 0 t36 0 t36 0 t36 0 t36 0" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round"/>
+  <path d="M20 230 q-14 18 0 36 t0 36 t0 36" fill="none" stroke="#d63a7a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M1230 40 q-30 20 0 40 t0 40 t0 40" fill="none" stroke="#111" stroke-width="8" stroke-linecap="round"/>
+  <!-- zigzag -->
+  <path d="M450 560 l20 -22 l20 22 l20 -22 l20 22 l20 -22 l20 22" fill="none" stroke="#d63a7a" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- triangles -->
+  <path d="M800 470 l34 -10 l-12 32 z" fill="#111"/>
+  <path d="M40 60 l30 6 l-20 22 z" fill="#d63a7a"/>
+  <path d="M1220 340 l26 14 l-26 14 z" fill="none" stroke="#111" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M520 30 l22 4 l-14 18 z" fill="#111"/>
+  <!-- confetti dots -->
+  <g fill="#111">
+    <circle cx="790" cy="230" r="7"/><circle cx="880" cy="430" r="5"/><circle cx="1240" cy="470" r="8"/>
+    <circle cx="960" cy="520" r="6"/><circle cx="40" cy="460" r="6"/><circle cx="700" cy="40" r="5"/>
+    <circle cx="1130" cy="680" r="6"/><circle cx="430" cy="690" r="5"/>
+  </g>
+  <g fill="#e0457f">
+    <circle cx="840" cy="320" r="9"/><circle cx="1010" cy="460" r="7"/><circle cx="820" cy="560" r="7"/><circle cx="1250" cy="620" r="6"/>
+  </g>
+  <!-- little crosses -->
+  <g stroke="#111" stroke-width="5" stroke-linecap="round">
+    <path d="M900 160 l14 14 M914 160 l-14 14"/>
+    <path d="M640 430 l12 12 M652 430 l-12 12"/>
+  </g>
+  <!-- dot grid -->
+  <g fill="#d63a7a" opacity="0.55">
+    <circle cx="1170" cy="440" r="3"/><circle cx="1186" cy="440" r="3"/><circle cx="1202" cy="440" r="3"/>
+    <circle cx="1170" cy="456" r="3"/><circle cx="1186" cy="456" r="3"/><circle cx="1202" cy="456" r="3"/>
+    <circle cx="1170" cy="472" r="3"/><circle cx="1186" cy="472" r="3"/><circle cx="1202" cy="472" r="3"/>
+  </g>
+</svg>
