@@ -6,7 +6,7 @@
 		<title>Multimodal MCP servers with images and apps</title>
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Righteous&display=swap">
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reset.css">
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reveal.css">
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/theme/simple.css" id="theme">
@@ -25,7 +25,7 @@
 			--bad: #b91c1c;
 			--good: #15803d;
 			--sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-			--mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+			--mono: 'JetBrains Mono', ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
 		}
 
 		.reveal {
@@ -45,12 +45,12 @@
 		}
 
 		.reveal section.diagram h2 {
-			font-family: 'Righteous', var(--sans);
+			font-family: 'Lilita One', var(--sans);
 			font-size: 36px;
 			font-weight: 400;
 			letter-spacing: 0;
 			line-height: 1.15;
-			color: #3b0764;
+			color: #111;
 			text-transform: none;
 			margin: 0;
 			padding: 0;
@@ -70,6 +70,8 @@
 			padding: 0 0.25em;
 			border-radius: 4px;
 		}
+
+		.reveal section.diagram h2 code.inline { font-weight: 700; font-size: 0.85em; }
 
 		.reveal section.diagram .foot {
 			font-size: 15px;
@@ -221,31 +223,48 @@
 		.reveal .gotcha p { font-size: 16px; line-height: 1.45; margin: 0 0 8px; color: var(--ink); }
 		.reveal .gotcha p.fix { margin: 0; padding-top: 8px; border-top: 1px dashed #cbd5e1; }
 		.reveal .gotcha code.inline { font-size: 0.9em; }
-		.reveal #questions .repo { font-size: 26px; margin: 36px 0 28px; color: var(--ink); }
-		.reveal #questions table.contact { margin: 0; border-collapse: collapse; font-size: 26px; }
-		.reveal #questions table.contact th, .reveal #questions table.contact td { text-align: left; padding: 12px 28px 12px 0; border-bottom: 1px solid #cbd5e1; color: var(--ink); }
-		.reveal #questions a { color: #9d174d; }
-		/* retro editorial title */
-		.reveal .slides section#title { padding: 0; overflow: hidden; }
-		.reveal #title .title-wave { position: absolute; inset: 0; width: 100%; height: 100%; }
-		.reveal #title .mcp-mark { position: absolute; top: 90px; left: 1120px; width: 150px; height: 150px; margin: 0; transform: translateX(-50%); }
-		.reveal #title .fastmcp-mark { position: absolute; left: 1120px; top: 630px; height: 150px; margin: 0; transform: translate(-50%, -100%); }
-		.reveal #title .title-wrap { position: absolute; left: 90px; top: 80px; width: 690px; }
-		.reveal #title h1 { font-family: 'Righteous', var(--sans); font-size: 72px; font-weight: 400; line-height: 1.12; text-transform: none; color: #3b0764; margin: 0; }
-		.reveal #title h1::after { content: ""; display: block; width: 640px; height: 5px; margin-top: 30px; border-radius: 3px; background: linear-gradient(90deg, #a855f7, #ec4899 55%, #22d3ee); }
-		.reveal #title .byline-wrap { position: absolute; left: 90px; bottom: 90px; }
-		.reveal #title .name { font-family: var(--sans); font-size: 34px; font-weight: 700; color: #3b0764; margin: 0 0 6px; }
-		.reveal #title .byline { font-family: var(--sans); font-size: 28px; margin: 0; }
-		.reveal #title a { color: #9d174d; }
+		.gotchas.open-questions { --oq: #be185d; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(4, auto); column-gap: 20px; row-gap: 0; margin-top: 24px; }
+		.open-questions .gotcha { border-top: 4px solid var(--oq); padding: 0; display: grid; grid-template-rows: subgrid; grid-row: span 2; overflow: hidden; margin-bottom: 20px; }
+		.open-questions .q { padding: 18px 24px 16px; }
+		.reveal .open-questions .q h3 { font-size: 25px; line-height: 1.3; margin: 0; }
+		.reveal .open-questions .q p.context { font-size: 19px; color: #475569; font-style: italic; margin: 10px 0 0; }
+		.open-questions .approach { background: color-mix(in srgb, var(--oq) 6%, white); border-top: 1px solid color-mix(in srgb, var(--oq) 20%, white); padding: 12px 24px 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+		.open-questions .approach .label { display: inline-block; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--oq); background: color-mix(in srgb, var(--oq) 14%, white); border-radius: 999px; padding: 3px 12px; line-height: 1.4; }
+		.reveal .open-questions .approach p { font-size: 21px; line-height: 1.4; margin: 0; }
+		.reveal .slides section#questions { background: url('title-squiggles.svg?v=2') center / 1280px 720px no-repeat; padding: 70px 90px 0; }
+		.reveal #questions h2 { font-size: 84px; line-height: 1.02; text-shadow: 2px 0 #fff, -2px 0 #fff, 0 2px #fff, 0 -2px #fff, 1.5px 1.5px #fff, -1.5px -1.5px #fff, 1.5px -1.5px #fff, -1.5px 1.5px #fff, 6px 6px 0 #e0457f; }
+		.reveal #questions h2::after { content: ""; display: block; width: 340px; height: 26px; margin-top: 24px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='26' viewBox='0 0 40 26'%3E%3Cpath d='M0 13 q10 -14 20 0 t20 0' fill='none' stroke='%23d63a7a' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left center / 40px 26px; }
+		.reveal #questions .mcp-mark { position: absolute; left: 1065px; top: 135px; width: 230px; height: 230px; margin: 0; transform: translateX(-50%) rotate(-8deg); }
+		.reveal #questions .repo { font-size: 24px; line-height: 1.6; margin: 28px 0 18px; color: var(--ink); }
+		.reveal #questions table.contact { margin: 0; border-collapse: collapse; font-size: 24px; }
+		.reveal #questions table.contact th, .reveal #questions table.contact td { text-align: left; padding: 8px 28px 8px 0; border-bottom: 1px solid #cbd5e1; color: var(--ink); }
+		.reveal #questions a { color: #be185d; }
+		/* Memphis squiggles title */
+		.reveal .slides section#title { padding: 0; overflow: hidden; background: url('title-squiggles.svg?v=2') center / 1280px 720px no-repeat; }
+		.reveal #title .mcp-mark { position: absolute; left: 1065px; top: 135px; width: 230px; height: 230px; margin: 0; transform: translateX(-50%) rotate(-8deg); }
+		.reveal #title .fastmcp-mark { position: absolute; left: 1010px; top: 680px; height: 130px; margin: 0; filter: brightness(0); transform: translate(-50%, -100%) rotate(6deg); }
+		.reveal #title .title-wrap { position: absolute; left: 90px; top: 70px; width: 700px; }
+		.reveal #title h1 {
+			font-family: 'Lilita One', var(--sans); font-size: 84px; font-weight: 400; line-height: 1.02; letter-spacing: 0.005em; text-transform: none; color: #111; margin: 0;
+			text-shadow: 2px 0 #fff, -2px 0 #fff, 0 2px #fff, 0 -2px #fff, 1.5px 1.5px #fff, -1.5px -1.5px #fff, 1.5px -1.5px #fff, -1.5px 1.5px #fff, 6px 6px 0 #e0457f;
+		}
+		.reveal #title h1::after {
+			content: ""; display: block; width: 340px; height: 26px; margin-top: 28px;
+			background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='26' viewBox='0 0 40 26'%3E%3Cpath d='M0 13 q10 -14 20 0 t20 0' fill='none' stroke='%23d63a7a' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left center / 40px 26px;
+		}
+		.reveal #title .byline-wrap { position: absolute; left: 90px; bottom: 70px; }
+		.reveal #title .name { display: inline-block; font-family: 'Lilita One', var(--sans); font-size: 44px; font-weight: 400; color: #fff; background: #e0457f; padding: 2px 18px 4px; border: 4px solid #111; box-shadow: 6px 6px 0 #111; margin: 0 0 16px; }
+		.reveal #title .byline { font-family: 'Rubik', var(--sans); font-weight: 700; font-size: 28px; margin: 0; }
+		.reveal #title a { color: #111; text-decoration: underline wavy #d63a7a 3px; text-underline-offset: 6px; }
 		.reveal #about .about-layout { height: 640px; display: grid; grid-template-columns: 1fr 420px; gap: 48px; align-items: center; }
-		.reveal #about .kicker { font-size: 20px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #3b0764; margin: 0 0 8px; }
+		.reveal #about .kicker { font-size: 20px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #be185d; margin: 0 0 8px; }
 		.reveal #about h2 { font-size: 52px; margin: 0 0 14px; }
 		.reveal #about .about-role { font-size: 26px; color: var(--ink); margin: 0 0 8px; }
 		.reveal #about .about-history { font-size: 22px; line-height: 1.4; color: var(--ink); margin: 0 0 24px; }
 		.reveal #about table.about-links { margin: 0; border-collapse: collapse; font-size: 22px; }
 		.reveal #about table.about-links td { padding: 8px 24px 8px 0; border-bottom: 1px solid #cbd5e1; color: var(--ink); font-weight: 600; }
 		.reveal #about table.about-links td + td { font-weight: 400; }
-		.reveal #about a { color: #9d174d; }
+		.reveal #about a { color: #be185d; }
 		.reveal #about .about-photo { width: 420px; height: 520px; object-fit: cover; border-radius: 16px; margin: 0; }
 		/* mini gallery App View, mirrors app/backend/image-viewer.html */
 		.appmock { border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; padding: 10px; margin: 4px 0 10px; font-size: 13px; color: var(--ink); line-height: 1.3; }
@@ -331,21 +350,8 @@
 			<div class="slides">
 
 				<!-- 1. Architecture -->
-				<section class="diagram" id="title" data-background-color="#fbfaff">
-					<svg class="title-wave" viewBox="0 0 1280 720" aria-hidden="true">
-						<defs>
-							<linearGradient id="retro-sky" x1="0" y1="0" x2="0" y2="1">
-								<stop offset="0" stop-color="#eef2ff"/><stop offset="0.55" stop-color="#f7eafc"/><stop offset="1" stop-color="#fff0e6"/>
-							</linearGradient>
-						</defs>
-						<path d="M 2400 -600 L 1330 -600 C 1180 -330 1060 -84 1016 -40 C 1009 -33 988 -15 976 0 C 963 15 951 32 940 48 C 929 64 915 80 907 96 C 899 112 894 128 892 144 C 890 160 892 176 895 192 C 898 208 906 224 908 240 C 910 256 911 272 908 288 C 905 304 897 320 890 336 C 882 352 871 368 864 384 C 857 400 852 416 849 432 C 846 448 845 464 846 480 C 847 496 851 512 855 528 C 860 544 865 560 874 576 C 882 592 894 608 908 624 C 921 640 938 656 952 672 C 966 688 978 705 992 720 C 1005 735 1025 753 1032 760 C 1076 804 1200 1060 1330 1320 L 2400 1320 Z" fill="url(#retro-sky)"/>
-						<g fill="none" stroke-linecap="round">
-							<path d="M 1280 -560 C 1277 -553 1266 -533 1258 -520 C 1251 -507 1244 -493 1236 -480 C 1229 -467 1221 -453 1214 -440 C 1206 -427 1199 -413 1192 -400 C 1185 -387 1178 -373 1171 -360 C 1164 -347 1158 -333 1151 -320 C 1144 -307 1135 -293 1128 -280 C 1121 -267 1115 -253 1108 -240 C 1101 -227 1092 -213 1085 -200 C 1078 -187 1071 -173 1063 -160 C 1056 -147 1048 -133 1039 -120 C 1031 -107 1025 -93 1014 -80 C 1004 -67 990 -53 978 -40 C 966 -27 953 -13 943 0 C 932 13 923 27 914 40 C 904 53 893 67 886 80 C 879 93 874 107 870 120 C 867 133 865 147 865 160 C 865 173 867 187 870 200 C 873 213 880 227 882 240 C 884 253 885 267 883 280 C 881 293 875 307 869 320 C 863 333 853 347 847 360 C 840 373 834 387 830 400 C 826 413 823 427 821 440 C 820 453 819 467 820 480 C 821 493 823 507 826 520 C 829 533 833 547 838 560 C 843 573 849 587 858 600 C 866 613 876 627 887 640 C 899 653 912 667 924 680 C 936 693 946 707 958 720 C 969 733 982 747 994 760 C 1007 773 1020 787 1030 800 C 1040 813 1047 827 1055 840 C 1063 853 1071 867 1078 880 C 1086 893 1093 907 1100 920 C 1107 933 1114 947 1120 960 C 1127 973 1134 987 1141 1000 C 1148 1013 1155 1027 1162 1040 C 1169 1053 1176 1067 1182 1080 C 1189 1093 1195 1107 1201 1120 C 1208 1133 1215 1147 1221 1160 C 1228 1173 1235 1187 1241 1200 C 1248 1213 1255 1227 1262 1240 C 1269 1253 1279 1273 1282 1280" stroke="#7dd3fc" stroke-width="6" stroke-opacity="0.9"/>
-							<path d="M 1247 -560 C 1243 -553 1232 -533 1225 -520 C 1218 -507 1211 -493 1204 -480 C 1196 -467 1190 -453 1182 -440 C 1175 -427 1168 -413 1161 -400 C 1153 -387 1146 -373 1139 -360 C 1132 -347 1125 -333 1118 -320 C 1111 -307 1103 -293 1096 -280 C 1089 -267 1082 -253 1075 -240 C 1068 -227 1060 -213 1053 -200 C 1045 -187 1038 -173 1030 -160 C 1023 -147 1015 -133 1007 -120 C 998 -107 991 -93 979 -80 C 968 -67 951 -53 939 -40 C 927 -27 918 -13 908 0 C 898 13 888 27 879 40 C 870 53 861 67 855 80 C 849 93 844 107 841 120 C 838 133 837 147 837 160 C 837 173 839 187 842 200 C 844 213 851 227 853 240 C 855 253 857 267 854 280 C 852 293 844 307 837 320 C 831 333 822 347 816 360 C 810 373 805 387 801 400 C 797 413 795 427 793 440 C 792 453 791 467 792 480 C 793 493 795 507 798 520 C 800 533 804 547 809 560 C 813 573 818 587 826 600 C 833 613 841 627 851 640 C 861 653 874 667 886 680 C 897 693 910 707 922 720 C 933 733 943 747 955 760 C 968 773 984 787 995 800 C 1007 813 1014 827 1022 840 C 1031 853 1038 867 1046 880 C 1053 893 1061 907 1068 920 C 1075 933 1082 947 1089 960 C 1096 973 1102 987 1109 1000 C 1116 1013 1124 1027 1130 1040 C 1137 1053 1143 1067 1150 1080 C 1156 1093 1163 1107 1170 1120 C 1177 1133 1184 1147 1191 1160 C 1197 1173 1204 1187 1211 1200 C 1217 1213 1224 1227 1230 1240 C 1237 1253 1247 1273 1250 1280" stroke="#f9a8d4" stroke-width="5" stroke-opacity="0.85"/>
-							<path d="M 1212 -560 C 1209 -553 1198 -533 1190 -520 C 1183 -507 1176 -493 1169 -480 C 1162 -467 1155 -453 1148 -440 C 1141 -427 1134 -413 1127 -400 C 1119 -387 1112 -373 1105 -360 C 1098 -347 1091 -333 1083 -320 C 1076 -307 1069 -293 1062 -280 C 1055 -267 1048 -253 1041 -240 C 1033 -227 1026 -213 1019 -200 C 1011 -187 1003 -173 996 -160 C 988 -147 981 -133 971 -120 C 961 -107 948 -93 936 -80 C 924 -67 911 -53 900 -40 C 889 -27 881 -13 871 0 C 861 13 851 27 842 40 C 834 53 828 67 822 80 C 817 93 813 107 811 120 C 808 133 807 147 807 160 C 807 173 809 187 811 200 C 813 213 819 227 821 240 C 823 253 826 267 823 280 C 820 293 809 307 803 320 C 796 333 788 347 783 360 C 778 373 773 387 770 400 C 767 413 764 427 763 440 C 762 453 761 467 762 480 C 763 493 764 507 767 520 C 769 533 773 547 777 560 C 781 573 786 587 792 600 C 798 613 805 627 814 640 C 823 653 834 667 845 680 C 857 693 870 707 882 720 C 894 733 904 747 915 760 C 927 773 940 787 952 800 C 964 813 977 827 987 840 C 997 853 1003 867 1011 880 C 1019 893 1026 907 1033 920 C 1041 933 1048 947 1055 960 C 1062 973 1069 987 1075 1000 C 1082 1013 1089 1027 1096 1040 C 1103 1053 1109 1067 1116 1080 C 1123 1093 1130 1107 1137 1120 C 1144 1133 1150 1147 1157 1160 C 1163 1173 1170 1187 1176 1200 C 1183 1213 1190 1227 1196 1240 C 1203 1253 1213 1273 1216 1280" stroke="#a78bfa" stroke-width="4" stroke-opacity="0.6"/>
-						</g>
-					</svg>
-					<img class="mcp-mark" src="mcp-logo-retro.svg" alt="Model Context Protocol logo">
+				<section class="diagram" id="title" data-background-color="#fbf4ea">
+					<img class="mcp-mark" src="mcp-logo-squiggle.svg" alt="Model Context Protocol logo">
 					<img class="fastmcp-mark" src="fastmcp-mark.svg" alt="FastMCP logo">
 					<div class="title-wrap">
 						<h1>Multimodal MCP servers with images and apps</h1>
@@ -756,7 +762,7 @@
 					<aside class="notes">
 						MCP Apps spec, "Interactive phase": the App View sends tools/call to the host over postMessage; the host forwards it to the server with the client's MCP metadata and returns the tools/call response to the App View.
 						Requires hostCapabilities.serverTools. The host MUST reject App calls to tools whose _meta.ui.visibility doesn't include "app"; the default visibility is ["model", "app"].
-						Because the client declares the Apps extension, generate_image returns the PNG in _meta.imageData. The result goes back to the App View only; nothing reaches the model unless the App View shares it (for example with ui/update-model-context).
+						Because the client declares the Apps extension, generate_image returns a 256px thumbnail in content and the full PNG in _meta.imageData. The result goes back to the App View only; nothing reaches the model unless the App View shares it (for example with ui/update-model-context).
 					</aside>
 				</section>
 
@@ -802,7 +808,7 @@
 				<section class="diagram" id="branch">
 					<h2><code class="inline">generate_image</code>: one tool, two result shapes</h2>
 					<p class="lede">The server checks client capabilities in the request's <code class="inline">_meta</code> (or <code class="inline">initialize</code> for legacy clients).</p>
-					<svg class="fig" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-label="If the client supports the MCP Apps extension, the PNG goes in _meta for the App View; otherwise it is returned as image content.">
+					<svg class="fig" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-label="If the client supports the MCP Apps extension, the model gets a thumbnail and the full PNG goes in _meta for the App View; otherwise the PNG is returned as image content.">
 						<g style="--c: var(--host)">
 							<rect x="430" y="2" width="340" height="44" rx="22" class="tint-strong"/>
 							<text x="600" y="30" class="mid mono b" font-size="15">tools/call  generate_image</text>
@@ -831,8 +837,8 @@
 							<g style="--c: var(--server)">
 								<rect x="30" y="286" width="540" height="130" rx="12" class="tint"/>
 								<text x="48" y="308" class="b c" font-size="14">Apps client</text>
-								<text x="48" y="332" class="mono" font-size="12.5">content: [{"type": "text",</text>
-								<text x="48" y="350" class="mono" font-size="12.5">           "text": "Image generated successfully."}]</text>
+								<text x="48" y="332" class="mono" font-size="12.5">content: [{"type": "text", "text": "Image generated…"},</text>
+								<text x="48" y="350" class="mono" font-size="12.5">  <tspan style="fill: var(--llm); font-weight: 700">{"type": "image", "data": "iVBOR…"}</tspan>]  # 256px</text>
 								<text x="48" y="372" class="mono" font-size="12.5">structuredContent: {"prompt": …, "reference_images": …,</text>
 								<text x="48" y="390" class="mono" font-size="12.5">  "output_size": …, "inline_size": …, "usage": …}</text>
 								<text x="48" y="408" class="mono" font-size="12.5">_meta: {<tspan style="fill: var(--view); font-weight: 700">"imageData": ["iVBORw0KGgo…"]</tspan>}</text>
@@ -841,8 +847,8 @@
 							<g style="--c: var(--llm)">
 								<rect x="30" y="432" width="262" height="78" rx="12" class="tint"/>
 								<text x="46" y="456" class="b c" font-size="14">Model context</text>
-								<text x="46" y="476" font-size="12.5">gets the text only</text>
-								<text x="46" y="495" class="muted" font-size="11.5">_meta isn't model context</text>
+								<text x="46" y="476" font-size="12.5">sees text + a 256px thumbnail</text>
+								<text x="46" y="495" class="muted" font-size="11.5">full PNG in _meta isn't model context</text>
 							</g>
 							<g style="--c: var(--view)">
 								<rect x="308" y="432" width="262" height="78" rx="12" class="tint"/>
@@ -883,61 +889,69 @@
 						</g>
 					</svg>
 					<aside class="notes">
-						The check uses declared client capabilities, not the caller's identity: on an Apps host, both model-initiated and App-initiated calls (the collage button) get the _meta shape. Modern clients declare capabilities on every request; legacy clients declare them during initialize.
+						The check uses declared client capabilities, not the caller's identity: on an Apps host, both model-initiated and App-initiated calls (the collage button) get the thumbnail + _meta shape. The thumbnail lets the model see the result, like image_search; the App View uses the full PNG from _meta. Modern clients declare capabilities on every request; legacy clients declare them during initialize.
 						MCP Apps spec, "Client&lt;&gt;Server Capability Negotiation": servers SHOULD check client capabilities and provide a text-only fallback for hosts without Apps support. FastMCP exposes it as ctx.client_supports_extension(UI_EXTENSION_ID).
 						The PNG is downscaled before returning (inline_size); output_size is MAI's original size.
 						Open question for FastMCP: hiding App-only tools from clients without Apps support.
 					</aside>
 				</section>
 
-				<!-- 9. Gotchas -->
-				<section class="diagram" id="gotchas" data-visibility="hidden">
-					<h2>Gotchas we hit with images and Apps</h2>
-					<div class="gotchas">
+				<!-- 9. Open questions -->
+				<section class="diagram" id="open-questions">
+					<h2>Open questions: what would you do?</h2>
+					<div class="gotchas open-questions">
 						<div class="gotcha">
-							<h3>The image showed up twice</h3>
-							<p>PNG as image <code class="inline">content</code> <em>and</em> an App View: some hosts render both.</p>
-							<p class="fix">Fix: Apps clients get text <code class="inline">content</code>; the PNG goes in <code class="inline">_meta</code>.</p>
+							<div class="q">
+								<h3>When a tool has an App View, should it also return the image as content?</h3>
+							</div>
+							<div class="approach">
+								<span class="label">Our approach</span>
+								<p>Yes, but as a 256px thumbnail for the model. The full PNG goes in <code class="inline">_meta</code> for the App View.</p>
+							</div>
 						</div>
 						<div class="gotcha">
-							<h3><code class="inline">structuredContent</code> isn't private</h3>
-							<p>VS Code forwards it to the model. The agent decoded our base64 PNG from a spill file.</p>
-							<p class="fix">Fix: bytes in <code class="inline">_meta</code>, small metadata in <code class="inline">structuredContent</code>.</p>
+							<div class="q">
+								<h3>Where should large bytes go?</h3>
+								<p class="context">(Considering that some hosts send <code class="inline">structuredContent</code> to the model)</p>
+							</div>
+							<div class="approach">
+								<span class="label">Our approach</span>
+								<p><code class="inline">_meta</code>. Resource links or blob URLs could work too.</p>
+							</div>
 						</div>
 						<div class="gotcha">
-							<h3>The server can't tell who called</h3>
-							<p>An App View <code class="inline">tools/call</code> looks just like a model call. Only client capabilities differ.</p>
-							<p class="fix">Trade-off: on Apps hosts, the model never sees the generated image.</p>
+							<div class="q">
+								<h3>Should tools that only make sense in an App View be hidden from clients without Apps?</h3>
+							</div>
+							<div class="approach">
+								<span class="label">Our approach</span>
+								<p><code class="inline">display_image_files</code> is listed for every client. Without Apps, it returns only text.</p>
+							</div>
 						</div>
 						<div class="gotcha">
-							<h3>Hosts under-declare capabilities</h3>
-							<p>VS Code handles <code class="inline">ui/message</code> but doesn't declare <code class="inline">message</code>, so we hide “Ask in chat…”.</p>
-							<p class="fix">Fix: check <code class="inline">getHostCapabilities()</code>, and file host bugs.</p>
-						</div>
-						<div class="gotcha">
-							<h3>Hosts render tool output differently</h3>
-							<p>VS Code tucks image content into the collapsed tool output; others show it inline.</p>
-							<p class="fix">Fix: a small viewer App View for <code class="inline">generate_image</code>.</p>
-						</div>
-						<div class="gotcha">
-							<h3>Images are big</h3>
-							<p>A full-size PNG is megabytes of base64 in every result.</p>
-							<p class="fix">Fix: downscale to 1024px before returning; report <code class="inline">output_size</code> and <code class="inline">inline_size</code>.</p>
+							<div class="q">
+								<h3>If a host doesn't declare a feature it supports, is host sniffing OK?</h3>
+							</div>
+							<div class="approach">
+								<span class="label">Our approach</span>
+								<p>No. We trust declared capabilities, so “Ask in chat…” stayed hidden in VS Code until it declared <code class="inline">message</code>.</p>
+							</div>
 						</div>
 					</div>
 					<aside class="notes">
-						Double render: before the fix, generate_image returned ImageContent plus an App View via _meta.ui.resourceUri, so hosts that render image content showed it twice.
-						structuredContent: VS Code forwards it to the model; the base64 was spilled to a temp file and the agent decoded it with Python (tool-assisted, not native vision).
-						Who called: there's no request-level marker for App-initiated tools/call; the host proxies it as an ordinary call.
-						Capabilities: VS Code's ui/initialize response lists updateModelContext and serverTools but not message, even though _handleUiMessage exists (added in microsoft/vscode#285864).
+						Images as content: before the fix, generate_image returned the full-size ImageContent plus an App View, so hosts that render image content showed it twice. Without any image content, the model can't see what it generated. The thumbnail is a compromise.
+						Large bytes: VS Code forwards structuredContent to the model; the base64 was spilled to a temp file and the agent decoded it with Python. Spec says _meta isn't for the model.
+						App-only tools: hiding them per client is an open question for FastMCP too.
+						Host sniffing: like browser user-agent sniffing. VS Code's ui/initialize response listed updateModelContext and serverTools but not message, even though it handled ui/message (microsoft/vscode#285864). VS Code Insiders now declares it.
 					</aside>
 				</section>
 
 
 				<!-- 10. Questions -->
-				<section class="diagram" id="questions">
-					<h2>Questions?</h2>
-					<p class="repo">Code: <a href="https://github.com/Azure-Samples/image-search-aisearch">🔗 github.com/Azure-Samples/image-search-aisearch</a></p>
+				<section class="diagram" id="questions" data-background-color="#fbf4ea">
+					<img class="mcp-mark" src="mcp-logo-squiggle.svg" alt="Model Context Protocol logo">
+					<h2>Thank you!</h2>
+					<p class="repo">Slides: <a href="https://pamelafox.github.io/my-py-talks/mcp-images-apps/">🔗 pamelafox.github.io/my-py-talks/mcp-images-apps</a><br>Code: <a href="https://github.com/Azure-Samples/image-search-aisearch">🔗 github.com/Azure-Samples/image-search-aisearch</a></p>
 					<table class="contact">
 						<tr><th scope="row">Twitter</th><td><a href="https://twitter.com/pamelafox">🔗 @pamelafox</a></td></tr>
 						<tr><th scope="row">LinkedIn</th><td><a href="https://www.linkedin.com/in/pamela-s-fox/">🔗 linkedin.com/in/pamela-s-fox</a></td></tr>
@@ -1588,10 +1602,11 @@
 								    result["data"][0]["b64_json"])` },
 						},
 						{
-							from: 'server', to: 'host', kind: 'res', label: 'tools/call result', sub: 'text + structuredContent + _meta',
+							from: 'server', to: 'host', kind: 'res', label: 'tools/call result', sub: 'text + thumbnail + _meta',
 							payload: { title: 'tools/call result', code: `
-								{"content": [{"type": "text",
-								   "text": "Image generated successfully."}],
+								{"content": [
+								   {"type": "text", "text": "Image generated…"},
+								   {"type": "image", "data": "iVBOR…"}],
 								 "structuredContent": {
 								   "prompt": "Create an aesthetic collage …",
 								   "reference_images": ["IMG_2616.jpg",
@@ -1602,7 +1617,8 @@
 								   "imageData": ["iVBORw0KGgo…"]}}`,
 								label2: 'The FastMCP code that returns it:', lang2: 'python', code2: `
 								return ToolResult(
-								    content="Image generated successfully.",
+								    content=["Image generated successfully. …",
+								             Image(data=thumbnail, format="png")],
 								    structured_content=structured_content,
 								    meta={"imageData": [b64_png]})` },
 						},
